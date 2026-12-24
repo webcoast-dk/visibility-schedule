@@ -1,0 +1,18 @@
+{
+    "name": "webcoast/test-schedule",
+    "type": "typo3-cms-extension",
+    "description": "Test fixture",
+    "license": "GPL-2.0-or-later",
+    "require": {
+        "webcoast/visibility-schedule": "*"
+    },
+    "extra": {
+        "typo3/cms": {
+            "extension-key": "test_schedule",
+            "version": "1.0.0",
+            "Package": {
+                "providesPackages": {}
+            }
+        }
+    }
+}

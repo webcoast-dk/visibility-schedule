@@ -1,0 +1,7 @@
+"be_users",,,,,
+,"uid","pid","username","admin","deleted"
+,1,0,"admin",1,0
+"pages",,,,,
+,"uid","pid","title","slug","sys_language_uid","l10n_parent"
+,1,0,"Root","/",0,0
+,2,1,"Page","/page",0,0

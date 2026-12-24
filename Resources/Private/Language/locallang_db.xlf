@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+    <file source-language="en" datatype="plaintext" original="EXT:visibility_schedule/Resources/Private/Language/locallang_db.xlf" product-name="visibility_schedule">
+        <header/>
+        <body>
+            <trans-unit id="tx_visibilityschedule_period">
+                <source>Period</source>
+            </trans-unit>
+            <trans-unit id="palette.visibility_schedule">
+                <source>Visibility schedule</source>
+            </trans-unit>
+            <trans-unit id="mode">
+                <source>Behaviour</source>
+            </trans-unit>
+            <trans-unit id="mode.hide">
+                <source>Hide during these periods</source>
+            </trans-unit>
+            <trans-unit id="mode.show_only">
+                <source>Show only during these periods</source>
+            </trans-unit>
+            <trans-unit id="periods">
+                <source>Periods</source>
+            </trans-unit>
+            <trans-unit id="period.date_from">
+                <source>From</source>
+            </trans-unit>
+            <trans-unit id="period.date_from.description">
+                <source>Start of the period. Leave empty for no start.</source>
+            </trans-unit>
+            <trans-unit id="period.date_to">
+                <source>To</source>
+            </trans-unit>
+            <trans-unit id="period.date_to.description">
+                <source>The period ends exactly at this time. To include the whole of 26 December, enter 27 December 00:00. Leave empty for no end.</source>
+            </trans-unit>
+            <trans-unit id="period.label.from">
+                <source>From %s</source>
+            </trans-unit>
+            <trans-unit id="period.label.until">
+                <source>Until %s</source>
+            </trans-unit>
+            <trans-unit id="period.label.unlimited">
+                <source>No dates set</source>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>
