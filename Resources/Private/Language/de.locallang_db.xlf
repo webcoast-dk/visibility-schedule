@@ -55,6 +55,22 @@
                 <source>No dates set</source>
                 <target>Keine Daten angegeben</target>
             </trans-unit>
+            <trans-unit id="warning.title">
+                <source>Please check the visibility schedule</source>
+                <target>Bitte den Sichtbarkeitsplan prüfen</target>
+            </trans-unit>
+            <trans-unit id="warning.unlimited">
+                <source>A period without dates is always active.</source>
+                <target>Ein Zeitraum ohne Daten ist immer aktiv.</target>
+            </trans-unit>
+            <trans-unit id="warning.empty">
+                <source>The period "%s" has no effect, because it does not end after it starts.</source>
+                <target>Der Zeitraum „%s“ hat keine Wirkung, weil sein Ende nicht nach dem Beginn liegt.</target>
+            </trans-unit>
+            <trans-unit id="warning.overlap">
+                <source>The periods "%s" and "%s" overlap.</source>
+                <target>Die Zeiträume „%s“ und „%s“ überschneiden sich.</target>
+            </trans-unit>
         </body>
     </file>
 </xliff>

@@ -32,4 +32,17 @@ final class VisibilitySchedule
         }
         $GLOBALS['TCA'][$table]['ctrl']['enablecolumns'][self::ENABLE_COLUMN] = self::FIELD_PERIODS;
     }
+
+    public static function isEnabled(string $table): bool
+    {
+        return isset($GLOBALS['TCA'][$table]['ctrl']['enablecolumns'][self::ENABLE_COLUMN]);
+    }
+
+    /**
+     * @return list<string>
+     */
+    public static function getEnabledTables(): array
+    {
+        return array_values(array_filter(array_map(strval(...), array_keys($GLOBALS['TCA'] ?? [])), self::isEnabled(...)));
+    }
 }

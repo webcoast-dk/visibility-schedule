@@ -1,0 +1,2 @@
+# cat=basic; type=boolean; label=Apply the schedule on the command line: By default, query builder queries in CLI commands also return records, which are currently not visible
+applyOnCli = 0

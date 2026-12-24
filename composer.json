@@ -11,11 +11,12 @@
     "require": {
         "php": "^8.2",
         "typo3/cms-backend": "^13.4 || ^14.3",
-        "typo3/cms-core": "^13.4 || ^14.3"
+        "typo3/cms-core": "^13.4 || ^14.3",
+        "typo3/cms-frontend": "^13.4 || ^14.3"
     },
     "require-dev": {
         "phpunit/phpunit": "^11.5",
-        "typo3/cms-frontend": "^13.4 || ^14.3",
+        "typo3/cms-extbase": "^13.4 || ^14.3",
         "typo3/testing-framework": "^9.3"
     },
     "autoload": {
@@ -25,7 +26,8 @@
     },
     "autoload-dev": {
         "psr-4": {
-            "WEBcoast\\VisibilitySchedule\\Tests\\": "Tests/"
+            "WEBcoast\\VisibilitySchedule\\Tests\\": "Tests/",
+            "WEBcoast\\TestSchedule\\": "Tests/Functional/Fixtures/Extensions/test_schedule/Classes/"
         }
     },
     "config": {

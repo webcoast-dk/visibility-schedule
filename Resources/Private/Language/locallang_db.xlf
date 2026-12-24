@@ -42,6 +42,18 @@
             <trans-unit id="period.label.unlimited">
                 <source>No dates set</source>
             </trans-unit>
+            <trans-unit id="warning.title">
+                <source>Please check the visibility schedule</source>
+            </trans-unit>
+            <trans-unit id="warning.unlimited">
+                <source>A period without dates is always active.</source>
+            </trans-unit>
+            <trans-unit id="warning.empty">
+                <source>The period "%s" has no effect, because it does not end after it starts.</source>
+            </trans-unit>
+            <trans-unit id="warning.overlap">
+                <source>The periods "%s" and "%s" overlap.</source>
+            </trans-unit>
         </body>
     </file>
 </xliff>

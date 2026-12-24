@@ -1,0 +1,38 @@
+config.sendCacheHeaders = 1
+
+page = PAGE
+page {
+    10 = CONTENT
+    10 {
+        table = tt_content
+        select.orderBy = uid
+        renderObj = TEXT
+        renderObj {
+            field = header
+            htmlSpecialChars = 1
+            wrap = <content>|</content>
+        }
+    }
+
+    20 = RECORDS
+    20 {
+        tables = tt_content
+        source = 101,102,103,104,105,106,107,108,109
+        dontCheckPid = 1
+        conf.tt_content = TEXT
+        conf.tt_content {
+            field = header
+            htmlSpecialChars = 1
+            wrap = <records>|</records>
+        }
+    }
+
+    30 = HMENU
+    30 {
+        1 = TMENU
+        1.NO {
+            doNotLinkIt = 1
+            allWrap = <menu>|</menu>
+        }
+    }
+}

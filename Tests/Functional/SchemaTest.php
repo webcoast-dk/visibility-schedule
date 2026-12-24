@@ -26,9 +26,9 @@ final class SchemaTest extends AbstractScheduleTestCase
         $fields = [VisibilitySchedule::FIELD_MODE, VisibilitySchedule::FIELD_PERIODS];
 
         self::assertSame($fields, array_values(array_intersect($fields, $this->getColumnNames('tt_content'))));
-        self::assertSame([], array_intersect($fields, $this->getColumnNames('pages')));
+        self::assertSame([], array_intersect($fields, $this->getColumnNames('sys_category')));
         self::assertArrayHasKey(VisibilitySchedule::FIELD_PERIODS, $GLOBALS['TCA']['tt_content']['columns']);
-        self::assertArrayNotHasKey(VisibilitySchedule::FIELD_PERIODS, $GLOBALS['TCA']['pages']['columns']);
+        self::assertArrayNotHasKey(VisibilitySchedule::FIELD_PERIODS, $GLOBALS['TCA']['sys_category']['columns']);
         self::assertArrayNotHasKey('tx_not_installed', $GLOBALS['TCA']);
     }
 
