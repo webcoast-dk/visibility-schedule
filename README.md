@@ -174,4 +174,4 @@ composer test:functional   # uses SQLite
 
 ## License
 
-GPL-2.0-or-later, the same license as TYPO3. See [LICENSE.md](LICENSE.md).
+GPL-2.0-or-later, see [LICENSE.md](LICENSE.md).
