@@ -69,6 +69,18 @@
             <trans-unit id="description.hiddenFromTo">
                 <source>Will be hidden by the visibility schedule from %s to %s</source>
             </trans-unit>
+            <trans-unit id="summary.hidden">
+                <source>Hidden, no further period planned</source>
+            </trans-unit>
+            <trans-unit id="summary.hiddenUntil">
+                <source>Hidden until %s</source>
+            </trans-unit>
+            <trans-unit id="summary.hiddenFrom">
+                <source>Will be hidden from %s</source>
+            </trans-unit>
+            <trans-unit id="summary.hiddenFromTo">
+                <source>Will be hidden from %s to %s</source>
+            </trans-unit>
         </body>
     </file>
 </xliff>

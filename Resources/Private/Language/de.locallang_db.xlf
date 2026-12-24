@@ -91,6 +91,22 @@
                 <source>Will be hidden by the visibility schedule from %s to %s</source>
                 <target>Wird durch den Sichtbarkeitsplan ausgeblendet von %s bis %s</target>
             </trans-unit>
+            <trans-unit id="summary.hidden">
+                <source>Hidden, no further period planned</source>
+                <target>Ausgeblendet, kein weiterer Zeitraum geplant</target>
+            </trans-unit>
+            <trans-unit id="summary.hiddenUntil">
+                <source>Hidden until %s</source>
+                <target>Ausgeblendet bis %s</target>
+            </trans-unit>
+            <trans-unit id="summary.hiddenFrom">
+                <source>Will be hidden from %s</source>
+                <target>Wird ausgeblendet ab %s</target>
+            </trans-unit>
+            <trans-unit id="summary.hiddenFromTo">
+                <source>Will be hidden from %s to %s</source>
+                <target>Wird ausgeblendet von %s bis %s</target>
+            </trans-unit>
         </body>
     </file>
 </xliff>

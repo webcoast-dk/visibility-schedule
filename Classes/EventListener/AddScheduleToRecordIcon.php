@@ -8,10 +8,12 @@ use Psr\Http\Message\ServerRequestInterface;
 use TYPO3\CMS\Core\Attribute\AsEventListener;
 use TYPO3\CMS\Core\Http\ApplicationType;
 use TYPO3\CMS\Core\Imaging\Event\ModifyRecordOverlayIconIdentifierEvent;
+use TYPO3\CMS\Core\Information\Typo3Version;
 use TYPO3\CMS\Core\Page\JavaScriptModuleInstruction;
 use TYPO3\CMS\Core\Page\PageRenderer;
 use WEBcoast\VisibilitySchedule\Backend\ScheduleDescription;
 use WEBcoast\VisibilitySchedule\Backend\ScheduleOverview;
+use WEBcoast\VisibilitySchedule\Domain\Schedule;
 use WEBcoast\VisibilitySchedule\VisibilitySchedule;
 
 /**
@@ -41,7 +43,7 @@ final readonly class AddScheduleToRecordIcon
         }
 
         $now = (int)$GLOBALS['EXEC_TIME'];
-        $this->addTooltip($event->getTable(), $uid, $this->scheduleDescription->describe($schedule, $now));
+        $this->addDescription($event->getTable(), $uid, $schedule, $now);
 
         $status = $event->getStatus();
         if ($status['deleted'] || $status['hidden'] || $status['starttime'] || $status['endtime']) {
@@ -56,11 +58,13 @@ final readonly class AddScheduleToRecordIcon
     }
 
     /**
-     * TYPO3 provides no event for the tooltips in lists and in the page module, so they are extended by JavaScript
+     * TYPO3 provides no event for the tooltips in lists and in the page module, for the footer of content
+     * elements and for their state, so they are extended by JavaScript
      */
-    private function addTooltip(string $table, int $uid, ?string $description): void
+    private function addDescription(string $table, int $uid, Schedule $schedule, int $now): void
     {
         $request = $GLOBALS['TYPO3_REQUEST'] ?? null;
+        $description = $this->scheduleDescription->describe($schedule, $now);
         if ($description === null
             || !$request instanceof ServerRequestInterface
             || !ApplicationType::fromRequest($request)->isBackend()
@@ -69,8 +73,14 @@ final readonly class AddScheduleToRecordIcon
         }
 
         $this->pageRenderer->getJavaScriptRenderer()->addJavaScriptModuleInstruction(
-            JavaScriptModuleInstruction::create('@webcoast/visibility-schedule/icon-tooltip.js')
-                ->invoke('add', $table, $uid, $description)
+            JavaScriptModuleInstruction::create('@webcoast/visibility-schedule/record-state.js')->invoke('add', $table, $uid, [
+                'tooltip' => $description,
+                'label' => $this->scheduleDescription->getLabel(),
+                'summary' => $this->scheduleDescription->summarize($schedule, $now),
+                'isHidden' => !$schedule->isVisible($now),
+                // TYPO3 14 renders the labels in the footer as "Label: Value"
+                'hasBoldLabel' => (new Typo3Version())->getMajorVersion() < 14,
+            ])
         );
     }
 }

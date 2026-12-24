@@ -47,6 +47,8 @@ Record icons in the page tree, lists and the page module use the same overlays a
 
 The tooltip of the icon explains the state, e.g. "Hidden by the visibility schedule until 2026-12-27 00:00".
 
+In the page module, the state is also shown in the footer of content elements, and currently hidden elements are displayed in the same way as elements outside their start and end time. This includes the option "Show hidden content elements".
+
 Other reasons, why a record is not visible, e.g. the "hidden" field, take precedence. In workspaces, the icons show the state of the live version.
 
 ## Preview

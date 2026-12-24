@@ -113,9 +113,12 @@ final class IconTest extends AbstractScheduleTestCase
         $this->getOverlay(['uid' => 10, 'doktype' => 1, 'hidden' => 1]);
         $javaScript = json_encode($pageRenderer->getJavaScriptRenderer()->toArray(), JSON_THROW_ON_ERROR | JSON_UNESCAPED_SLASHES);
         if ($expected === null) {
-            self::assertStringNotContainsString('icon-tooltip.js', $javaScript);
+            self::assertStringNotContainsString('record-state.js', $javaScript);
         } else {
-            self::assertStringContainsString('"args":["pages",10,"' . $expected . '"]', $javaScript);
+            self::assertStringContainsString('"args":["pages",10,{"tooltip":"' . $expected . '","label":"Visibility schedule"', $javaScript);
+            // The summary is the same text without the reference to the schedule
+            self::assertStringContainsString('"summary":"' . str_replace(' by the visibility schedule', '', $expected) . '"', $javaScript);
+            self::assertStringContainsString('"isHidden":' . (str_starts_with($expected, 'Hidden') ? 'true' : 'false'), $javaScript);
         }
     }
 

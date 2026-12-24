@@ -8,7 +8,7 @@ use TYPO3\CMS\Core\Localization\LanguageService;
 use WEBcoast\VisibilitySchedule\Domain\Schedule;
 
 /**
- * Explains the current state of a schedule in a short text, which is shown in the tooltip of icons
+ * Explains the current state of a schedule in a short text
  */
 final readonly class ScheduleDescription
 {
@@ -17,15 +17,33 @@ final readonly class ScheduleDescription
     public function __construct(private PeriodLabel $periodLabel) {}
 
     /**
-     * Returns null, if the record is visible and no change is planned
+     * Returns a complete sentence for tooltips, or null, if the record is visible and no change is planned
      */
     public function describe(Schedule $schedule, int $timestamp): ?string
+    {
+        return $this->build('description', $schedule, $timestamp);
+    }
+
+    /**
+     * Same as describe(), but shorter to be used next to a label
+     */
+    public function summarize(Schedule $schedule, int $timestamp): ?string
+    {
+        return $this->build('summary', $schedule, $timestamp);
+    }
+
+    public function getLabel(): string
+    {
+        return $this->translate('palette.visibility_schedule');
+    }
+
+    private function build(string $prefix, Schedule $schedule, int $timestamp): ?string
     {
         $next = $schedule->getNextChange($timestamp);
         if (!$schedule->isVisible($timestamp)) {
             return $next === null
-                ? $this->translate('description.hidden')
-                : $this->translate('description.hiddenUntil', $next);
+                ? $this->translate($prefix . '.hidden')
+                : $this->translate($prefix . '.hiddenUntil', $next);
         }
         if ($next === null) {
             return null;
@@ -33,8 +51,8 @@ final readonly class ScheduleDescription
         $end = $schedule->getNextChange($next);
 
         return $end === null
-            ? $this->translate('description.hiddenFrom', $next)
-            : $this->translate('description.hiddenFromTo', $next, $end);
+            ? $this->translate($prefix . '.hiddenFrom', $next)
+            : $this->translate($prefix . '.hiddenFromTo', $next, $end);
     }
 
     private function translate(string $key, int ...$timestamps): string
