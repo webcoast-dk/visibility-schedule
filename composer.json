@@ -51,7 +51,7 @@
         "typo3/cms": {
             "extension-key": "visibility_schedule",
             "web-dir": ".Build/public",
-            "version": "0.1.0",
+            "version": "1.0.0",
             "Package": {
                 "providesPackages": {}
             }
