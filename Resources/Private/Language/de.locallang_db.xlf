@@ -75,6 +75,22 @@
                 <source>Preview: Visitors can not see this page on %s because of the visibility schedule.</source>
                 <target>Vorschau: Diese Seite ist für Besucher am %s wegen des Sichtbarkeitsplans nicht sichtbar.</target>
             </trans-unit>
+            <trans-unit id="description.hidden">
+                <source>Hidden by the visibility schedule, no further period planned</source>
+                <target>Durch den Sichtbarkeitsplan ausgeblendet, kein weiterer Zeitraum geplant</target>
+            </trans-unit>
+            <trans-unit id="description.hiddenUntil">
+                <source>Hidden by the visibility schedule until %s</source>
+                <target>Durch den Sichtbarkeitsplan ausgeblendet bis %s</target>
+            </trans-unit>
+            <trans-unit id="description.hiddenFrom">
+                <source>Will be hidden by the visibility schedule from %s</source>
+                <target>Wird durch den Sichtbarkeitsplan ausgeblendet ab %s</target>
+            </trans-unit>
+            <trans-unit id="description.hiddenFromTo">
+                <source>Will be hidden by the visibility schedule from %s to %s</source>
+                <target>Wird durch den Sichtbarkeitsplan ausgeblendet von %s bis %s</target>
+            </trans-unit>
         </body>
     </file>
 </xliff>

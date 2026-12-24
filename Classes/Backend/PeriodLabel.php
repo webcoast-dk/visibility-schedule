@@ -44,7 +44,7 @@ final class PeriodLabel
         };
     }
 
-    private function format(int $timestamp): string
+    public function format(int $timestamp): string
     {
         return date($GLOBALS['TYPO3_CONF_VARS']['SYS']['ddmmyy'] . ' ' . $GLOBALS['TYPO3_CONF_VARS']['SYS']['hhmm'], $timestamp);
     }

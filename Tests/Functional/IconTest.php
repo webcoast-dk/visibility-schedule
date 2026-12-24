@@ -6,11 +6,13 @@ namespace WEBcoast\VisibilitySchedule\Tests\Functional;
 
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
+use TYPO3\CMS\Backend\Controller\Page\TreeController;
 use TYPO3\CMS\Core\Core\SystemEnvironmentBuilder;
 use TYPO3\CMS\Core\DataHandling\DataHandler;
 use TYPO3\CMS\Core\Http\NormalizedParams;
 use TYPO3\CMS\Core\Imaging\IconFactory;
 use TYPO3\CMS\Core\Imaging\IconSize;
+use TYPO3\CMS\Core\Page\PageRenderer;
 use TYPO3\CMS\Core\Utility\GeneralUtility;
 use WEBcoast\VisibilitySchedule\VisibilitySchedule;
 
@@ -66,6 +68,55 @@ final class IconTest extends AbstractScheduleTestCase
 
         // The page tree does not load the fields of the schedule
         self::assertSame($expected, $this->getOverlay(['uid' => 10, 'doktype' => 1] + $fields));
+    }
+
+    public static function descriptions(): iterable
+    {
+        $hide = VisibilitySchedule::MODE_HIDE;
+        $showOnly = VisibilitySchedule::MODE_SHOW_ONLY;
+        $from = self::NOW + 3600;
+        $to = self::NOW + 7200;
+        $text = ' by the visibility schedule';
+
+        yield 'hide, past' => [$hide, [[self::NOW - 200, self::NOW - 100]], null];
+        yield 'hide, current' => [$hide, [[self::NOW - 100, $to]], 'Hidden' . $text . ' until ' . self::formatDate($to)];
+        yield 'hide, current, open end' => [$hide, [[self::NOW - 100, 0]], 'Hidden' . $text . ', no further period planned'];
+        yield 'hide, future' => [$hide, [[$from, $to]], 'Will be hidden' . $text . ' from ' . self::formatDate($from) . ' to ' . self::formatDate($to)];
+        yield 'hide, future, open end' => [$hide, [[$from, 0]], 'Will be hidden' . $text . ' from ' . self::formatDate($from)];
+        yield 'show only, past' => [$showOnly, [[self::NOW - 200, self::NOW - 100]], 'Hidden' . $text . ', no further period planned'];
+        yield 'show only, current' => [$showOnly, [[self::NOW - 100, $from]], 'Will be hidden' . $text . ' from ' . self::formatDate($from)];
+        yield 'show only, future' => [$showOnly, [[$from, $to]], 'Hidden' . $text . ' until ' . self::formatDate($from)];
+    }
+
+    private static function formatDate(int $timestamp): string
+    {
+        // Default of TYPO3
+        return date('Y-m-d H:i', $timestamp);
+    }
+
+    #[Test]
+    #[DataProvider('descriptions')]
+    public function tooltipsExplainTheSchedule(int $mode, array $periods, ?string $expected): void
+    {
+        $this->insertRecord('pages', 10, $mode, $periods, ['pid' => 1, 'title' => 'Test', 'doktype' => 1]);
+
+        // Page tree
+        $items = $this->get(TreeController::class)->fetchDataAction(
+            $GLOBALS['TYPO3_REQUEST']->withQueryParams(['parent' => 1, 'depth' => 1])
+        );
+        $tooltips = array_column(json_decode((string)$items->getBody(), true), 'tooltip', 'identifier');
+        self::assertSame('id=10 - Test' . ($expected === null ? '' : ' - ' . $expected), $tooltips['10'] ?? null);
+
+        // Lists and page module
+        $pageRenderer = $this->get(PageRenderer::class);
+        $pageRenderer->getJavaScriptRenderer()->addGlobalAssignment(['TYPO3' => []]);
+        $this->getOverlay(['uid' => 10, 'doktype' => 1, 'hidden' => 1]);
+        $javaScript = json_encode($pageRenderer->getJavaScriptRenderer()->toArray(), JSON_THROW_ON_ERROR | JSON_UNESCAPED_SLASHES);
+        if ($expected === null) {
+            self::assertStringNotContainsString('icon-tooltip.js', $javaScript);
+        } else {
+            self::assertStringContainsString('"args":["pages",10,"' . $expected . '"]', $javaScript);
+        }
     }
 
     #[Test]

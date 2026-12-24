@@ -4,8 +4,13 @@ declare(strict_types=1);
 
 namespace WEBcoast\VisibilitySchedule\EventListener;
 
+use Psr\Http\Message\ServerRequestInterface;
 use TYPO3\CMS\Core\Attribute\AsEventListener;
+use TYPO3\CMS\Core\Http\ApplicationType;
 use TYPO3\CMS\Core\Imaging\Event\ModifyRecordOverlayIconIdentifierEvent;
+use TYPO3\CMS\Core\Page\JavaScriptModuleInstruction;
+use TYPO3\CMS\Core\Page\PageRenderer;
+use WEBcoast\VisibilitySchedule\Backend\ScheduleDescription;
 use WEBcoast\VisibilitySchedule\Backend\ScheduleOverview;
 use WEBcoast\VisibilitySchedule\VisibilitySchedule;
 
@@ -18,23 +23,29 @@ final readonly class AddScheduleToRecordIcon
     private const OVERLAY_HIDDEN_NOW = 'overlay-endtime';
     private const OVERLAY_CHANGE_PLANNED = 'overlay-scheduled';
 
-    public function __construct(private ScheduleOverview $scheduleOverview) {}
+    public function __construct(
+        private ScheduleOverview $scheduleOverview,
+        private ScheduleDescription $scheduleDescription,
+        private PageRenderer $pageRenderer,
+    ) {}
 
     public function __invoke(ModifyRecordOverlayIconIdentifierEvent $event): void
     {
         $uid = (int)($event->getRow()['uid'] ?? 0);
-        $status = $event->getStatus();
-        if ($uid === 0
-            || !VisibilitySchedule::isEnabled($event->getTable())
-            // The record is not visible for another reason, which is already shown
-            || $status['deleted'] || $status['hidden'] || $status['starttime'] || $status['endtime']
-        ) {
+        if ($uid === 0 || !VisibilitySchedule::isEnabled($event->getTable())) {
+            return;
+        }
+        $schedule = $this->scheduleOverview->get($event->getTable(), $uid);
+        if ($schedule === null) {
             return;
         }
 
         $now = (int)$GLOBALS['EXEC_TIME'];
-        $schedule = $this->scheduleOverview->get($event->getTable(), $uid);
-        if ($schedule === null) {
+        $this->addTooltip($event->getTable(), $uid, $this->scheduleDescription->describe($schedule, $now));
+
+        $status = $event->getStatus();
+        if ($status['deleted'] || $status['hidden'] || $status['starttime'] || $status['endtime']) {
+            // The record is not visible for another reason, which is already shown
             return;
         }
         if (!$schedule->isVisible($now)) {
@@ -42,5 +53,24 @@ final readonly class AddScheduleToRecordIcon
         } elseif ($schedule->getNextChange($now) !== null) {
             $event->setOverlayIconIdentifier(self::OVERLAY_CHANGE_PLANNED);
         }
+    }
+
+    /**
+     * TYPO3 provides no event for the tooltips in lists and in the page module, so they are extended by JavaScript
+     */
+    private function addTooltip(string $table, int $uid, ?string $description): void
+    {
+        $request = $GLOBALS['TYPO3_REQUEST'] ?? null;
+        if ($description === null
+            || !$request instanceof ServerRequestInterface
+            || !ApplicationType::fromRequest($request)->isBackend()
+        ) {
+            return;
+        }
+
+        $this->pageRenderer->getJavaScriptRenderer()->addJavaScriptModuleInstruction(
+            JavaScriptModuleInstruction::create('@webcoast/visibility-schedule/icon-tooltip.js')
+                ->invoke('add', $table, $uid, $description)
+        );
     }
 }

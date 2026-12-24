@@ -45,6 +45,8 @@ Record icons in the page tree, lists and the page module use the same overlays a
 | Red clock (`overlay-endtime`) | Currently hidden by the schedule |
 | White clock (`overlay-scheduled`) | Currently visible, but the schedule will hide the record later |
 
+The tooltip of the icon explains the state, e.g. "Hidden by the visibility schedule until 2026-12-27 00:00".
+
 Other reasons, why a record is not visible, e.g. the "hidden" field, take precedence. In workspaces, the icons show the state of the live version.
 
 ## Preview

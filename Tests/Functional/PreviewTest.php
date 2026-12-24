@@ -86,10 +86,11 @@ final class PreviewTest extends AbstractScheduleTestCase
     public function pageIsShownWhenSimulatingADateInsideThePeriod(): void
     {
         $this->insertPage(10, '/page', [time() + 86400, time() + 2 * 86400]);
-        $response = $this->request('/page', self::ADMIN, time() + 90000);
+        $simulatedTime = time() + 90000;
+        $response = $this->request('/page', self::ADMIN, $simulatedTime);
 
         self::assertPreview($response);
-        self::assertStringContainsString(date('d-m-y', time() + 90000), (string)$response->getBody());
+        self::assertStringContainsString(date('Y-m-d H:i', $simulatedTime), (string)$response->getBody());
         // The menu shows the state of the simulated date
         self::assertStringNotContainsString('<menu>', (string)$response->getBody());
         self::assertNoPreview($this->request('/page'));

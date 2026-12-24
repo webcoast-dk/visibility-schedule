@@ -57,6 +57,18 @@
             <trans-unit id="preview.hidden">
                 <source>Preview: Visitors can not see this page on %s because of the visibility schedule.</source>
             </trans-unit>
+            <trans-unit id="description.hidden">
+                <source>Hidden by the visibility schedule, no further period planned</source>
+            </trans-unit>
+            <trans-unit id="description.hiddenUntil">
+                <source>Hidden by the visibility schedule until %s</source>
+            </trans-unit>
+            <trans-unit id="description.hiddenFrom">
+                <source>Will be hidden by the visibility schedule from %s</source>
+            </trans-unit>
+            <trans-unit id="description.hiddenFromTo">
+                <source>Will be hidden by the visibility schedule from %s to %s</source>
+            </trans-unit>
         </body>
     </file>
 </xliff>
