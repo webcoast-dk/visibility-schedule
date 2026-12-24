@@ -2,6 +2,22 @@
     "name": "webcoast/visibility-schedule",
     "type": "typo3-cms-extension",
     "description": "Hide or show TYPO3 records during any number of fixed date ranges",
+    "keywords": [
+        "typo3",
+        "typo3-extension",
+        "visibility",
+        "schedule",
+        "scheduled content",
+        "scheduled publishing",
+        "publish",
+        "unpublish",
+        "starttime",
+        "endtime",
+        "date range",
+        "time period",
+        "hide content",
+        "holidays"
+    ],
     "license": "GPL-2.0-or-later",
     "authors": [
         {
