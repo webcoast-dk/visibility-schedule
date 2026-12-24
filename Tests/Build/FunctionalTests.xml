@@ -13,6 +13,8 @@
         </testsuite>
     </testsuites>
     <php>
+        <!-- The tests need more than the default limit of 128 MB -->
+        <ini name="memory_limit" value="512M"/>
         <env name="TYPO3_CONTEXT" value="Testing"/>
     </php>
 </phpunit>
