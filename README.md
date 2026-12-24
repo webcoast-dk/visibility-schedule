@@ -15,18 +15,8 @@ No cron job or scheduler task is needed: like the start and end time, the schedu
 
 TYPO3 13.4 or 14.3 and PHP 8.2 or newer, in Composer mode.
 
-The extension is not published yet. Until then, add it as a [path repository](https://getcomposer.org/doc/05-repositories.md#path):
-
-```json
-{
-    "repositories": [
-        {"type": "path", "url": "packages/*"}
-    ]
-}
-```
-
 ```bash
-composer require webcoast/visibility-schedule:@dev
+composer require webcoast/visibility-schedule:^1.0
 ```
 
 ## Enable tables
