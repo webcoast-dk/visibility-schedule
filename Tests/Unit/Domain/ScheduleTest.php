@@ -45,6 +45,28 @@ final class ScheduleTest extends UnitTestCase
         self::assertTrue((new Schedule(VisibilitySchedule::MODE_SHOW_ONLY))->isVisible(100));
     }
 
+    public static function nextChanges(): iterable
+    {
+        yield 'no periods' => [[], 100, null];
+        yield 'before' => [[[200, 300]], 100, 200];
+        yield 'inside' => [[[200, 300]], 200, 300];
+        yield 'after' => [[[200, 300]], 300, null];
+        yield 'open end' => [[[200, 0]], 250, null];
+        yield 'following periods' => [[[200, 300], [300, 400]], 250, 400];
+        yield 'overlapping periods, unsorted' => [[[250, 500], [200, 300]], 210, 500];
+        yield 'period without effect' => [[[300, 200]], 100, null];
+    }
+
+    #[Test]
+    #[DataProvider('nextChanges')]
+    public function nextChangeIsTheNextTimeTheVisibilityChanges(array $periods, int $timestamp, ?int $expected): void
+    {
+        $periods = array_map(static fn(array $period): Period => new Period(...$period), $periods);
+
+        self::assertSame($expected, (new Schedule(VisibilitySchedule::MODE_HIDE, $periods))->getNextChange($timestamp));
+        self::assertSame($expected, (new Schedule(VisibilitySchedule::MODE_SHOW_ONLY, $periods))->getNextChange($timestamp));
+    }
+
     public static function overlaps(): iterable
     {
         yield 'separate' => [[100, 200], [300, 400], false];

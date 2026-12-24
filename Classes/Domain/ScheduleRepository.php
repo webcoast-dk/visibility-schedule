@@ -52,6 +52,47 @@ final readonly class ScheduleRepository
     }
 
     /**
+     * Loads the schedules of all records with one query
+     *
+     * @return array<int, Schedule> Schedules by the uid of the record. Records without periods are missing.
+     */
+    public function findAllForTable(string $table): array
+    {
+        if (!VisibilitySchedule::isEnabled($table)) {
+            return [];
+        }
+
+        $queryBuilder = $this->connectionPool->getQueryBuilderForTable(VisibilitySchedule::PERIOD_TABLE);
+        $queryBuilder->getRestrictions()->removeAll();
+        $result = $queryBuilder
+            ->select('record.uid', 'record.' . VisibilitySchedule::FIELD_MODE, 'period.date_from', 'period.date_to')
+            ->from(VisibilitySchedule::PERIOD_TABLE, 'period')
+            ->join('period', $table, 'record', $queryBuilder->expr()->eq('record.uid', $queryBuilder->quoteIdentifier('period.record_uid')))
+            ->where(
+                $queryBuilder->expr()->eq('period.record_table', $queryBuilder->createNamedParameter($table)),
+                $queryBuilder->expr()->eq('period.deleted', 0),
+                $queryBuilder->expr()->eq('period.t3ver_wsid', 0),
+                $queryBuilder->expr()->gt('record.' . VisibilitySchedule::FIELD_PERIODS, 0),
+            )
+            ->executeQuery();
+
+        $modes = [];
+        $periods = [];
+        $schedules = [];
+        while ($row = $result->fetchAssociative()) {
+            $uid = (int)$row['uid'];
+            $modes[$uid] = (int)$row[VisibilitySchedule::FIELD_MODE];
+            $periods[$uid][] = new Period((int)$row['date_from'], (int)$row['date_to']);
+        }
+
+        foreach ($modes as $uid => $mode) {
+            $schedules[$uid] = new Schedule($mode, $periods[$uid]);
+        }
+
+        return $schedules;
+    }
+
+    /**
      * Returns the next time, when any scheduled record appears or disappears
      */
     public function findNextChange(int $timestamp): ?int

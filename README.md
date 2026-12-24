@@ -2,7 +2,7 @@
 
 TYPO3 extension to hide or show records during any number of fixed date ranges, without a cron job.
 
-> **Work in progress:** backend icons and the complete documentation are still missing.
+> **Work in progress:** the complete documentation is still missing.
 
 ## Enable a table
 
@@ -35,6 +35,17 @@ It is not applied to
 - workspace previews.
 
 To ignore the schedule in a single query, remove `VisibilityScheduleRestriction` from the restrictions, or add `visibility_schedule` to the ignored enable fields in Extbase.
+
+## Icons in the backend
+
+Record icons in the page tree, lists and the page module use the same overlays as for the start and end time:
+
+| Overlay | Meaning |
+|---|---|
+| Red clock (`overlay-endtime`) | Currently hidden by the schedule |
+| White clock (`overlay-scheduled`) | Currently visible, but the schedule will hide the record later |
+
+Other reasons, why a record is not visible, e.g. the "hidden" field, take precedence. In workspaces, the icons show the state of the live version.
 
 ## Preview
 
