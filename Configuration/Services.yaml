@@ -6,7 +6,9 @@ services:
 
    WEBcoast\VisibilitySchedule\:
       resource: '../Classes/*'
-      exclude: '../Classes/Domain/{Period,Schedule}.php'
+      exclude:
+         - '../Classes/Context/*'
+         - '../Classes/Domain/{Period,Schedule}.php'
 
    WEBcoast\VisibilitySchedule\Database\ScheduleConstraint:
       public: true

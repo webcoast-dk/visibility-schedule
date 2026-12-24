@@ -8,6 +8,7 @@ use TYPO3\CMS\Core\Context\Context;
 use TYPO3\CMS\Core\Database\ConnectionPool;
 use TYPO3\CMS\Core\Database\Query\Expression\CompositeExpression;
 use TYPO3\CMS\Core\Database\Query\Expression\ExpressionBuilder;
+use WEBcoast\VisibilitySchedule\Context\SchedulePreviewAspect;
 use WEBcoast\VisibilitySchedule\VisibilitySchedule;
 
 /**
@@ -32,7 +33,11 @@ final readonly class ScheduleConstraint
         $activePeriod = $this->getActivePeriodQuery($table, $tableAlias, (int)$context->getPropertyFromAspect('date', 'accessTime', 0));
         $mode = $tableAlias . '.' . VisibilitySchedule::FIELD_MODE;
 
+        // Translations of a previewed page are loaded with the restrictions of the query builder
+        $previewedIds = $table === 'pages' ? SchedulePreviewAspect::fromContext($context)->get('translationIds') : [];
+
         return $expressionBuilder->or(
+            $previewedIds === [] ? null : $expressionBuilder->in($tableAlias . '.uid', $previewedIds),
             // Most records have no periods, so the database does not need to evaluate the sub query
             $expressionBuilder->eq($tableAlias . '.' . VisibilitySchedule::FIELD_PERIODS, 0),
             $expressionBuilder->and(

@@ -2,7 +2,7 @@
 
 TYPO3 extension to hide or show records during any number of fixed date ranges, without a cron job.
 
-> **Work in progress:** backend icons, support for previews and the complete documentation are still missing.
+> **Work in progress:** backend icons and the complete documentation are still missing.
 
 ## Enable a table
 
@@ -35,6 +35,12 @@ It is not applied to
 - workspace previews.
 
 To ignore the schedule in a single query, remove `VisibilityScheduleRestriction` from the restrictions, or add `visibility_schedule` to the ignored enable fields in Extbase.
+
+## Preview
+
+Backend users with access to a page can always open it in the frontend, even if it is hidden by its schedule at the current or simulated time. A message on the page explains, that visitors can not see it. Set `config.message_preview` to use your own message, or `config.disablePreviewNotification = 1` to remove it.
+
+Only the requested page is shown. Menus and content respect the schedule at the simulated time, and other restrictions, e.g. start and end time, still apply.
 
 ## Tests
 

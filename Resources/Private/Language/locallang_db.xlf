@@ -54,6 +54,9 @@
             <trans-unit id="warning.overlap">
                 <source>The periods "%s" and "%s" overlap.</source>
             </trans-unit>
+            <trans-unit id="preview.hidden">
+                <source>Preview: Visitors can not see this page on %s because of the visibility schedule.</source>
+            </trans-unit>
         </body>
     </file>
 </xliff>

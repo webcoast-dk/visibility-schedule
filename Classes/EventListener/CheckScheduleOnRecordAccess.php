@@ -6,6 +6,7 @@ namespace WEBcoast\VisibilitySchedule\EventListener;
 
 use TYPO3\CMS\Core\Attribute\AsEventListener;
 use TYPO3\CMS\Core\Domain\Access\RecordAccessGrantedEvent;
+use WEBcoast\VisibilitySchedule\Context\SchedulePreviewAspect;
 use WEBcoast\VisibilitySchedule\Domain\ScheduleRepository;
 use WEBcoast\VisibilitySchedule\VisibilitySchedule;
 
@@ -23,6 +24,8 @@ final readonly class CheckScheduleOnRecordAccess
         if (!VisibilitySchedule::isEnabled($event->getTable())
             || $context->getPropertyFromAspect('visibility', 'includeScheduledRecords', false)
             || $context->getPropertyFromAspect('workspace', 'id', 0) !== 0
+            || ($event->getTable() === 'pages'
+                && SchedulePreviewAspect::fromContext($context)->includesPage((int)($event->getRecord()['uid'] ?? 0)))
         ) {
             return;
         }

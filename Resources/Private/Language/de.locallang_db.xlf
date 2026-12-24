@@ -71,6 +71,10 @@
                 <source>The periods "%s" and "%s" overlap.</source>
                 <target>Die Zeiträume „%s“ und „%s“ überschneiden sich.</target>
             </trans-unit>
+            <trans-unit id="preview.hidden">
+                <source>Preview: Visitors can not see this page on %s because of the visibility schedule.</source>
+                <target>Vorschau: Diese Seite ist für Besucher am %s wegen des Sichtbarkeitsplans nicht sichtbar.</target>
+            </trans-unit>
         </body>
     </file>
 </xliff>
